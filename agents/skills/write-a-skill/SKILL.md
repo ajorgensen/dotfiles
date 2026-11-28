@@ -1,6 +1,6 @@
 ---
 name: write-a-skill
-description: Create new agent skills with proper structure, progressive disclosure, and bundled resources. Use when user wants to create, write, or build a new skill.
+description: Use when writing a new agent skill for AJ’s dotfiles.
 ---
 
 # Writing Skills
@@ -39,7 +39,7 @@ skill-name/
 ```md
 ---
 name: skill-name
-description: Brief description of capability. Use when [specific triggers].
+description: Use when [the user phrase or task that selects this skill].
 ---
 
 # Skill Name
@@ -59,33 +59,13 @@ description: Brief description of capability. Use when [specific triggers].
 
 ## Description Requirements
 
-The description is **the only thing your agent sees** when deciding which skill to load. It's surfaced in the system prompt alongside all other installed skills. Your agent reads these descriptions and picks the relevant skill based on the user's request.
+The skill catalog shows names and descriptions before the agent reads the body.
+Lead with the phrase AJ uses, the requested outcome, or a distinctive file type.
+Aim for one short sentence. Add a qualifier when two skills could match the
+same request. Put workflow steps and examples below the frontmatter.
 
-**Goal**: Give your agent just enough info to know:
-
-1. What capability this skill provides
-2. When/why to trigger it (specific keywords, contexts, file types)
-
-**Format**:
-
-- Max 1024 chars
-- Write in third person
-- First sentence: what it does
-- Second sentence: "Use when [specific triggers]"
-
-**Good example**:
-
-```
-Extract text and tables from PDF files, fill forms, merge documents. Use when working with PDF files or when user mentions PDFs, forms, or document extraction.
-```
-
-**Bad example**:
-
-```
-Helps with documents.
-```
-
-The bad example gives your agent no way to distinguish this from other document skills.
+For example, “Use when another Orca agent should work on a task and report
+back” distinguishes supervised work from a one-way handoff.
 
 ## When to Add Scripts
 

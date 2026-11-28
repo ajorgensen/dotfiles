@@ -12,6 +12,7 @@ fi
 copy() {
   local source_path="$1"
   local target_path="$2"
+  shift 2
 
   if [ ! -e "$source_path" ]; then
     printf 'Missing source: %s\n' "$source_path" >&2
@@ -19,14 +20,22 @@ copy() {
   fi
 
   if [ -d "$source_path" ]; then
+    # Older installs linked whole directories to the source.
+    if [ -L "$target_path" ] && [ "$target_path" -ef "$source_path" ]; then
+      unlink "$target_path"
+    fi
+    if [ -L "$target_path" ]; then
+      printf 'Refusing to sync into a linked directory: %s\n' "$target_path" >&2
+      exit 1
+    fi
     mkdir -p "$target_path"
     # Merge contents without nesting directories or deleting local-only files.
-    rsync -aL "$source_path/" "$target_path/"
+    rsync -aL "$@" "$source_path/" "$target_path/"
     return
   fi
 
   mkdir -p "$(dirname "$target_path")"
-  cp "$source_path" "$target_path"
+  rsync -aL "$source_path" "$target_path"
 }
 
 merge_json() (
@@ -56,11 +65,28 @@ copy "$SCRIPT_DIR/AGENTS.md" "$HOME/.gemini/config/AGENTS.md"
 
 for agent_dir in "$HOME/.codex" "$HOME/.claude" "$HOME/.pi/agent" "$HOME/.config/maki" "$HOME/.gemini/config"; do
   copy "$SCRIPT_DIR/guidance" "$agent_dir/guidance"
-  copy "$SCRIPT_DIR/skills" "$agent_dir/skills"
-  # Private skills live outside this public repo.
-  if [ -d "$HOME/.agents/skills" ]; then
-    copy "$HOME/.agents/skills" "$agent_dir/skills"
-  fi
+done
+
+# Merge into the shared library so other installers can use it too.
+shared_skills="$HOME/.agents/skills"
+copy "$SCRIPT_DIR/skills" "$shared_skills" --exclude='/synced/' --exclude='/.trash/'
+copy "$shared_skills" "$HOME/.gemini/config/skills" --exclude='/synced/' --exclude='/.trash/'
+
+# Claude discovers shared skills through links in its personal directory.
+claude_skills="$HOME/.claude/skills"
+if [ -L "$claude_skills" ] && [ "$claude_skills" -ef "$SCRIPT_DIR/skills" ]; then
+  unlink "$claude_skills"
+fi
+if [ -L "$claude_skills" ]; then
+  printf 'Refusing to install skills into a linked directory: %s\n' "$claude_skills" >&2
+  exit 1
+fi
+mkdir -p "$claude_skills"
+for skill_dir in "$shared_skills"/*; do
+  [ -f "$skill_dir/SKILL.md" ] || continue
+  claude_skill="$claude_skills/${skill_dir##*/}"
+  [ ! -e "$claude_skill" ] && [ ! -L "$claude_skill" ] || continue
+  ln -s "$skill_dir" "$claude_skill"
 done
 
 # Local preferences and runtime state take precedence over shared defaults.

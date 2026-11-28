@@ -1,6 +1,6 @@
 ---
 name: pr
-description: Use when asked to draft, write, or improve a pull request title or description, prepare PR text from a branch diff, or write a merge request description.
+description: Use when drafting or revising a pull request title or description from a branch diff, including merge requests.
 ---
 
 # Pull request descriptions

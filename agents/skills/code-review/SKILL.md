@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along three axes: Standards (does the code follow this repo's documented coding standards?), Spec (does the code match what the originating issue/spec asked for?), and Simplicity (is anything in the diff more general than the spec needs today?). Runs the reviews in parallel sub-agents, reports them side by side, and writes a findings ledger to .docs/REVIEW.md. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
+description: Use when reviewing a PR, branch, or working changes, including “review since X”.
 ---
 
 Three-axis review of the diff between `HEAD` and a fixed point the user supplies:

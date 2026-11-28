@@ -19,5 +19,8 @@ zsh/.config/tmuxinator/*.yml
 lazy-lock.json
 Brewfile.lock.json
 
+/agents/skills/synced/
+/agents/skills/.trash/
+
 zed/.config/zed/conversations
 zed/.config/zed/prompts
