@@ -5,7 +5,7 @@ These guides supplement `agents/AGENTS.md`. Agents read them only when the task 
 ## Layout
 
 - `languages/<language>.md`: language-specific guidance. Start with `languages/go.md`.
-- `scenarios/<scenario>.md`: guidance for a type of task. Create this directory when adding the first scenario.
+- `scenarios/<scenario>.md`: task-specific guidance, such as the [memory guide](scenarios/memory.md).
 
 ## Add a guide
 
