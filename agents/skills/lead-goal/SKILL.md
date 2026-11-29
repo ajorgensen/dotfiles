@@ -1,6 +1,6 @@
 ---
 name: lead-goal
-description: Use when AJ says “own this goal” or asks one lead agent to manage work end to end.
+description: Use when the user says “own this goal” or asks one lead agent to manage work end to end.
 ---
 
 # Lead a goal
@@ -17,7 +17,8 @@ the user's authority.
 
 - In a feature worktree, use that checkout for integration and review.
 - If started on the default branch for a code change in Orca, use the
-  `orca-cli` skill to create one `aj/<goal>` worktree from the intended base.
+  `orca-cli` skill to create one worktree from the intended base. Follow the
+  project's branch naming convention.
   Keep coordinating from this chat and direct edits and checks to that path.
   Follow an explicit workspace choice from the user.
 - For a read-only goal, work in place and keep findings in the chat.
@@ -34,10 +35,10 @@ the user's authority.
 3. Resolve worker questions from the goal and project conventions. Inspect
    each result, integrate the intended changes in the goal worktree, and
    choose the next slice. Keep coupled edits with one writer. Commit or push
-   only with AJ's explicit permission.
+   only with the user's explicit permission.
 4. Run the completion check against the combined result. If it fails, use the
    evidence to choose the next action and continue. Finish with the result,
-   the evidence, and where AJ can review it.
+   the evidence, and where the user can review it.
 
 ## Wait and resume
 
@@ -47,5 +48,5 @@ For multi-step code changes, keep the goal and acceptance check in the goal
 worktree's `.docs/PROMPT.md`. At a handoff or interruption, record what's
 done, what's next, and any active Orca run or dispatch IDs in `.docs/TODO.md`.
 On resume, check those notes against the actual worktree and worker state.
-If progress requires AJ, report the specific blocker and the decision or input
-that would unblock it.
+If progress requires user input, explain what is blocked and ask for the
+decision or information needed to continue.
