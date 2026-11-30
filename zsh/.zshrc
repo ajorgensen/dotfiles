@@ -30,3 +30,6 @@ if [[ -n "$ZSH_DEBUGRC" ]]; then
 fi
 
 if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
+
+# Attach to or create a tmux session named after the current directory
+alias t='tmux new -A -s "$(basename "$PWD" | tr . _)"'

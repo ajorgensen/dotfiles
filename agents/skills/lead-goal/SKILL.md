@@ -16,9 +16,10 @@ the user's authority.
 ## Choose where to work
 
 - In a feature worktree, use that checkout for integration and review.
-- If started on the default branch for a code change in Orca, use the
-  `orca-cli` skill to create one worktree from the intended base. Follow the
-  project's branch naming convention.
+- If started on the default branch for a code change, create one worktree
+  from the intended base. Use the harness's worktree tool or skill when one
+  exists. Otherwise use `git worktree`. Follow the project's branch naming
+  convention.
   Keep coordinating from this chat and direct edits and checks to that path.
   Follow an explicit workspace choice from the user.
 - For a read-only goal, work in place and keep findings in the chat.
@@ -28,7 +29,8 @@ the user's authority.
 1. Inspect the current state. Choose the smallest end-to-end slice that
    advances the goal. Handle a focused task yourself.
 2. Delegate when an investigation, independent slice, or second review earns
-   its own context. For supervised Orca workers, use the `orchestration` skill.
+   its own context. For supervised workers, use the harness's orchestration
+   tool or skill when one exists.
    Give each fresh worker the goal, its deliverable, the files it owns, and the
    evidence to return. Use a child worktree when edits need isolation. Check
    its starting state before assigning work that depends on uncommitted edits.
@@ -43,10 +45,11 @@ the user's authority.
 ## Wait and resume
 
 Continue while an authorized action can advance the goal. When the only next
-event is an Orca worker reply, follow the orchestration skill's wake protocol.
+event is a worker reply, wait with the harness's wake or notification
+mechanism instead of polling.
 For multi-step code changes, keep the goal and acceptance check in the goal
 worktree's `.docs/PROMPT.md`. At a handoff or interruption, record what's
-done, what's next, and any active Orca run or dispatch IDs in `.docs/TODO.md`.
+done, what's next, and any active worker, run, or dispatch IDs in `.docs/TODO.md`.
 On resume, check those notes against the actual worktree and worker state.
 If progress requires user input, explain what is blocked and ask for the
 decision or information needed to continue.

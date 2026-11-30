@@ -8,12 +8,12 @@ dashboard:
 
 nerdfont: true
 worktree_dir: ~/worktrees/{project}
+worktree_naming: basename
 agent: pi
 
 sidebar:
   layout: tiles
 
 panes:
-  - command: <agent> 
-    focus: true
+  - {}
   - split: horizontal
