@@ -18,9 +18,9 @@ The current session acts as the **Chair**. You frame the brief, run parallel rea
 | --- | --- | --- | --- |
 | Claude | `claude` | `model=<name>` | `effort=low\|medium\|high\|xhigh\|max` |
 | Codex | `codex` | `model=<name>` | `effort=low\|medium\|high\|xhigh` |
-| Gemini | `agy` | `model=<name>` | `effort=low\|medium\|high\|xhigh\|max` |
+| Gemini | `agy` | `model=<name>` | `effort=low\|medium\|high\|xhigh\|max` (omit for Neon models) |
 
-Each provider uses its CLI default model and effort unless overridden. Users can pick any 2+ seats, including multiple seats of the same provider with different models or lenses.
+Each provider uses its CLI default model and effort unless overridden. For `agy` Neon models (such as `Gemini 4 Neon (Low)`, `Gemini 4 Neon (Medium)`, `Gemini 4 Neon (High)`), the model name includes the effort; omit `effort=`. Users can pick any 2+ seats, including multiple seats of the same provider with different models or lenses.
 
 ## Kickoff
 

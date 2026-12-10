@@ -10,7 +10,7 @@ Pass one `--seat` flag per panelist to `council.py init` (minimum 2).
 - Provider with options: `provider:key=value,key=value`
 - Supported keys:
   - `model`: passed to the CLI model flag
-  - `effort`: reasoning/thinking effort
+  - `effort`: reasoning/thinking effort (omit for `agy` Neon models like `Gemini 4 Neon (High)`, where the model name includes the effort)
   - `role`: optional lens prepended to the panelist's prompts
   - `name`: optional custom seat label (`[a-z0-9][a-z0-9_-]*`); defaults to `<provider>` or `<provider>-1`, `<provider>-2` when repeated
 
@@ -19,7 +19,7 @@ Pass one `--seat` flag per panelist to `council.py init` (minimum 2).
 Use a JSON object when a value contains commas or special characters:
 
 ```bash
---seat '{"provider":"agy","name":"gemini-high","model":"Gemini 4 Neon (High)","effort":"high","role":"Migration and lock-risk reviewer"}'
+--seat '{"provider":"agy","name":"gemini-high","model":"Gemini 4 Neon (High)","role":"Migration and lock-risk reviewer"}'
 ```
 
 ### Examples
@@ -31,7 +31,7 @@ python3 <skill-dir>/scripts/council.py init \
   --cwd "$PWD" \
   --brief-file /tmp/schema-brief.md \
   --seat 'claude:model=claude-opus-5-5,effort=high' \
-  --seat 'agy:name=gemini,model=Gemini 4 Neon (High),effort=high'
+  --seat 'agy:name=gemini,model=Gemini 4 Neon (High)'
 ```
 
 Three-way architecture panel:
