@@ -8,9 +8,6 @@ description: Use when drafting or revising a pull request title or description f
 Give reviewers the context they cannot get from the diff: what changes, why it
 matters, important decisions, risks, and evidence that it works.
 
-Draft text only. Do not publish PRs, edit files, run tests, commit, or push.
-Use read-only Git and GitHub inspection when needed.
-
 ## Gather context
 
 1. Read repository instructions and any applicable PR template. Preserve required
@@ -28,8 +25,6 @@ Use read-only Git and GitHub inspection when needed.
 5. Ask a focused question if the target, scope, or motivation is unclear. Do not
    invent rationale, alternatives considered, issue links, or test results.
 
-## Draft the title and body
-
 Use a short, active title: `[<scope>] <description>`. Name the logical subsystem
 or behavior, not a list of files. Omit the scope if none is useful.
 
@@ -37,27 +32,22 @@ Write for someone who has not followed the ticket. Lead with the behavior change
 then explain the problem before implementation details. Use this structure:
 
 ```markdown
-## Summary
-<!-- What changes for users or the system? State the primary change first.
-     Name affected areas if the change spans multiple components. -->
+## Goal
 
-## Risks and limitations
-<!-- Optional: flag blockers, breaking changes, known limitations, or
-     deployment/migration requirements. Delete this section if unnecessary. -->
-
-## Why
-<!-- What problem does this solve? Include enough context to stand alone.
-     Link the issue for supporting detail, not as a substitute for explanation. -->
+<!-- What was the goal that this change was trying to accomplish? How did the
+system work before and how does this change solve the problem? Why was this
+change needed? Use this section to orient the reviewer -->
 
 ## Approach
-<!-- Explain decisions the diff cannot: why this approach, important
-     alternatives or tradeoffs, and departures from existing patterns.
-     Omit details that are obvious from the code. -->
 
-## Verification
-<!-- Optional: describe completed manual checks and observed behavior, with
-     relevant steps/environment. Omit routine CI results and validation-gap
-     disclaimers. Delete this section if there is no useful manual evidence. -->
+<!-- Explain decisions the diff cannot: why this approach, important
+alternatives or tradeoffs, and departures from existing patterns. Omit details
+that are obvious from the code. -->
+
+## Proof
+<!-- Include proof that the change solves the problem it is intended to solve.
+This can be a video, screenshot, or logs showing the feature working as
+intended. -->
 ```
 
 Replace prompts with facts and remove comments. Combine or omit sections when
@@ -83,14 +73,3 @@ Omit incidental tooling failures and unrelated warnings. Keep concrete product
 limitations and deployment requirements in the relevant explanation, not a
 validation disclaimer. Report only manual checks actually performed.
 Include screenshots only when supplied or available; never fabricate evidence.
-
-## Examples
-
-Read [EXAMPLES.md](EXAMPLES.md) for weak-to-strong contrasts, bug reproduction
-steps, and a complete description. Examples illustrate structure, not facts to
-reuse; include only details supported by the current change.
-
-Return the proposed title and Markdown body in chat. Publishing is a separate action.
-
-Sources: [Willow's guidance](https://willowvoice.com/blog/how-to-write-good-pull-request-description)
-and [Oleg Petrov's Juro Tech guide](https://medium.com/juro-tech/writing-effective-pull-request-descriptions-a-developers-guide-56847bbd3870).

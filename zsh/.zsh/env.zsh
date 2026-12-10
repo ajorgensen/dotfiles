@@ -17,9 +17,8 @@ addToPath() {
 }
 
 addToPathFront() {
-    if [[ "$PATH" != *"$1"* ]]; then
-        export PATH="$1:$PATH"
-    fi
+    path=("$1" "${(@)path:#$1}")
+    export PATH
 }
 
 addToPathFront "$HOME/go/bin"

@@ -5,6 +5,7 @@
 - Ask before taking an unrequested destructive action or changing these instructions, shared guidance, or skills outside the brain.
 - Work solo on one-pass tasks. Delegate for breadth or independent review. Give each agent fresh context unless I request a fork, and assign file ownership before parallel edits.
 - Write clear, direct sentences. Use ASD-STE100 as a guide and preserve exact technical terms. Prefer lists. Reserve tables for compact data that benefits from side-by-side comparison. Skip time and effort estimates.
+- When you are providing video proof of a feature, remember to slow down and operate like a human. If you interact too quickly (i.e. click on buttons rapidly, etc) I will not be able to follow the video. Make sure to interact the way a user would
 
 ## Implementation
 
@@ -32,3 +33,4 @@ Resolve guide paths relative to this instruction file.
 
 - Before writing or reviewing Go, read the [Go guide](guidance/languages/go.md).
 - When recording a discovery or preference, correcting memory, maintaining feature notes, or developing a brain skill, follow the [memory guide](guidance/scenarios/memory.md).
+- Before adding images or video to a PR description, read the [PR media guide](guidance/scenarios/pr-media.md).

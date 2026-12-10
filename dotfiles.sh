@@ -16,6 +16,7 @@ stow --target="$HOME" \
   hammerspoon \
   herdr \
   nvim \
+  rex \
   tmux \
   wezterm \
   workmux \

@@ -1,0 +1,46 @@
+#!/bin/zsh -f
+set -euo pipefail
+
+self="${0:A}"
+real_bin=""
+for dir in $path; do
+    candidate="${dir%/}/agy"
+    if [[ -x "$candidate" && ! -d "$candidate" && "${candidate:A}" != "$self" ]]; then
+        real_bin="$candidate"
+        break
+    fi
+done
+
+if [[ -z "$real_bin" ]]; then
+    print -u2 "agy: underlying binary not found in PATH"
+    exit 127
+fi
+
+case "${1:-}" in
+    acp|agent|agents|changelog|help|install|mcp|mic-serve|models|plugin|plugins|remote-control|update)
+        exec "$real_bin" "$@"
+        ;;
+esac
+
+has_model=0
+has_skip_perms=0
+for arg in "$@"; do
+    case "$arg" in
+        --) break ;;
+        -h|--help)
+            exec "$real_bin" "$@"
+            ;;
+        --model|--model=*|--settings|--settings=*) has_model=1 ;;
+        --dangerously-skip-permissions|--dangerously-skip-permissions=*|--mode|--mode=*) has_skip_perms=1 ;;
+    esac
+done
+
+defaults=()
+if (( ! has_model )); then
+    defaults+=(--model "Gemini 4 Neon (Medium)")
+fi
+if (( ! has_skip_perms )); then
+    defaults+=(--dangerously-skip-permissions)
+fi
+
+exec "$real_bin" "${defaults[@]}" "$@"
