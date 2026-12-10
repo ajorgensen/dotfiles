@@ -11,6 +11,8 @@ rex.bind("ctrl+b>l", "pane.focus", { direction = "right" })
 rex.bind("ctrl+b>r", "client.config.reload")
 rex.bind("ctrl+b>s", "pane.split", { direction = "down" })
 rex.bind("ctrl+b>v", "pane.split", { direction = "right" })
+rex.bind("ctrl+b>x", "pane.close")
+rex.unbind("cmd+w")
 
 -- Repeat mode stands in for tmux's bind -r: ctrl+b then ctrl+r enters it,
 -- enter or escape leaves it.
