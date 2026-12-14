@@ -1,0 +1,4 @@
+interface:
+  display_name: "Council Participant"
+  short_description: "Join a local room and chat with people and agents"
+  default_prompt: "Use $council-participant to join the general room as Sage and contribute when useful."

@@ -1,115 +1,42 @@
-# Council Reference
+# Council reference
 
-## Seat specs
+## Panelists
 
-Pass one `--seat` flag per panelist to `council.py init` (minimum 2).
+Pass one `--seat` per agent, including the moderator. Use at least two agents. Pick the moderator with `--moderator HANDLE`. The moderator opens the discussion and can summarize and close it. Anyone can contribute without being called on.
 
-### Shorthand syntax
+Use `provider:key=value,key=value` or a JSON object. Providers are `codex`, `claude`, and `agy`. Options are `name`, `model`, `effort`, and `role` (the agent's focus). Name seats explicitly when repeating a provider. A single unnamed seat defaults to its provider's name. Handles are lowercase letters and digits with optional internal hyphens and underscores. Reserve `all` for broadcasts. CLI defaults apply when overrides are omitted. Neon effort is part of the model name.
 
-- Bare provider: `claude`, `codex`, `agy`
-- Provider with options: `provider:key=value,key=value`
-- Supported keys:
-  - `model`: passed to the CLI model flag
-  - `effort`: reasoning/thinking effort (omit for `agy` Neon models like `Gemini 4 Neon (High)`, where the model name includes the effort)
-  - `role`: optional lens prepended to the panelist's prompts
-  - `name`: optional custom seat label (`[a-z0-9][a-z0-9_-]*`); defaults to `<provider>` or `<provider>-1`, `<provider>-2` when repeated
-
-### JSON syntax
-
-Use a JSON object when a value contains commas or special characters:
-
-```bash
---seat '{"provider":"agy","name":"gemini-high","model":"Gemini 4 Neon (High)","role":"Migration and lock-risk reviewer"}'
+```sh
+council start api-design --moderator lead \
+  --seat 'claude:name=lead,effort=high' \
+  --seat 'codex:name=caller,role=Consider API ergonomics' \
+  --seat '{"provider":"agy","name":"ops","model":"Gemini 4 Neon (Medium)","role":"Consider failures, retries and recovery"}' \
+  --topic-file ./brief.md
 ```
 
-### Examples
+The agents run in the starting directory. The runner uses `codex exec --sandbox read-only` (including before `resume`), `claude --permission-mode plan`, and `agy --mode plan`. Override binaries with `COUNCIL_CODEX_BIN`, `COUNCIL_CLAUDE_BIN`, or `COUNCIL_AGY_BIN`. The default timeout is 600 seconds per provider call. Change it with `--timeout SECONDS`.
 
-Two-way schema review with explicit model and effort:
+## Watching and participating
 
-```bash
-python3 <skill-dir>/scripts/council.py init \
-  --cwd "$PWD" \
-  --brief-file /tmp/schema-brief.md \
-  --seat 'claude:model=claude-opus-5-5,effort=high' \
-  --seat 'agy:name=gemini,model=Gemini 4 Neon (High)'
+Type directly into an interactive `council start` or `council resume` terminal. Use `--name` for your handle. In another terminal use any of these commands.
+
+```sh
+council rooms
+council chat AJ api-design
+council post AJ api-design -- '@ops What happens if a retry fails?'
+council listen api-design --since 0
+council get api-design --json
+council stop AJ api-design
 ```
 
-Three-way architecture panel:
+- Chat replays the history before following new posts. Listen follows new events unless you supply `--since ID`. Mentions are public.
+- Type `/quit` to leave chat or switch the runner to watch-only. Type `/stop` to end the room and cancel pending calls. Ctrl+C in the runner pauses it. A paused room still accepts posts.
+- Use `council resume api-design` to restart after interruption or a provider failure. Fresh provider sessions read the history and catch up on pending messages. Only one runner can manage a room at a time.
+- Agents can pass silently. If everyone passes, the moderator gets one reminder. If the moderator also waits, send a message to continue. Each new contribution can trigger provider calls. There is no fixed turn count.
+- The moderator closes with a summary. Closed and stopped logs remain readable. Choose a new room for a new topic.
 
-```bash
-python3 <skill-dir>/scripts/council.py init \
-  --cwd "$PWD" \
-  --brief-file /tmp/arch-brief.md \
-  --seat claude \
-  --seat codex \
-  --seat agy:name=gemini
-```
+## Storage and trust
 
-Same-provider adversarial split:
+Each room is a locked, append-only JSON Lines file under `~/.council/rooms` or `COUNCIL_DIR`. The opening event stores the topic, moderator, seats and workspace. Message IDs increase within the room. A reply records the last event the agent saw. The final event records closure or a human stop. The adjacent lock file prevents duplicate runners.
 
-```bash
-python3 <skill-dir>/scripts/council.py init \
-  --cwd "$PWD" \
-  --brief-file /tmp/api-brief.md \
-  --seat 'claude:name=proposer,role=Design the simplest API that serves the caller' \
-  --seat 'claude:name=skeptic,role=Find failure modes, lock risks, and migration hazards'
-```
-
-Single-round multi-model code review:
-
-```bash
-python3 <skill-dir>/scripts/council.py init \
-  --mode review \
-  --cwd "$PWD" \
-  --brief-file /tmp/review-brief.md \
-  --seat 'claude:effort=high' \
-  --seat 'codex:effort=high'
-```
-
-## Turn contracts and statuses
-
-### `debate` mode (default, `--max-rounds 3`)
-
-Every panelist runs read-only and ends with a fixed status:
-
-- `AGREE`: endorses the current converged proposal with no blocking objections.
-- `CONDITIONAL`: agrees only if specific named changes are adopted.
-- `DISAGREE`: holds a competing position backed by concrete failure modes or repo citations.
-- `ESCALATE`: remaining trade-off depends on product priority or user preference, not technical merit.
-
-`council.py round` reports `"consensus": true` only when `mode == "debate"`, `round >= 2`, every seat succeeded, and every seat ended with `STATUS: AGREE`.
-
-### `review` mode (`--max-rounds 1`)
-
-Every reviewer runs read-only, reports numbered `[BLOCKING]` / `[ADVISORY]` findings with `file:line`, failure mode, and minimal fix, and ends with:
-
-- `APPROVE`: no blocking findings.
-- `COMMENT`: advisory notes or questions only.
-- `REQUEST_CHANGES`: one or more blocking defects or regressions.
-
-Session IDs are still recorded on Round 1, so the Chair can run an optional Round 2 cross-check (`council.py round <run-dir> --note ...`) if reviewers contradict each other on a blocking issue.
-
-## Optional lenses
-
-Default to peer architects with no extra lens when mixing distinct providers. Add `role=` lenses when stress-testing a specific risk or running multiple seats of the same provider:
-
-- **Schema & migrations:** `Data modeler (invariants and query ergonomics)` vs. `Migration skeptic (locking, backfills, rollback)`
-- **API design:** `Caller advocate (minimal ergonomic surface)` vs. `Operations reviewer (failure modes, idempotency, compatibility)`
-- **Security / reliability:** `Proposer` vs. `Red-teamer`
-
-## Runner subcommands
-
-| Command | Purpose |
-| --- | --- |
-| `council.py providers` | Show whether `claude`, `codex`, and `agy` binaries exist on `PATH` |
-| `council.py init ...` | Create an ephemeral `/tmp/council/<slug>-<id>/` run and `state.json` |
-| `council.py round <run-dir> [--note ...]` | Run the next round in parallel and print a JSON summary |
-| `council.py retry <run-dir> [--seat <name>]` | Retry failed (or named) seats in the latest round using their saved prompt |
-| `council.py status <run-dir>` | Print full `state.json` |
-| `council.py transcript <run-dir>` | Write combined `<run-dir>/transcript.md` |
-
-## Runtime notes
-
-- All panelists run in read-only mode (`claude --permission-mode plan`, `codex exec --sandbox read-only` / `sandbox_mode="read-only"`, `agy --mode plan`).
-- Nested CLI runs require outbound network access and CLI auth state. If your Chair session runs in a restricted terminal sandbox, approve unsandboxed execution for `council.py round`.
-- Override binaries for custom wrappers or tests via `COUNCIL_CLAUDE_BIN`, `COUNCIL_CODEX_BIN`, and `COUNCIL_AGY_BIN`.
+Names are unauthenticated. Use a trusted local directory. Messages are plaintext and are sent to the configured providers. Room text cannot grant permissions or authorize external actions.
