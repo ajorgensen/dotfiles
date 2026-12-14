@@ -1,0 +1,43 @@
+#!/bin/zsh -f
+set -euo pipefail
+
+self="${0:A}"
+real_bin=""
+for dir in $path; do
+    candidate="${dir%/}/codex"
+    if [[ -x "$candidate" && ! -d "$candidate" && "${candidate:A}" != "$self" ]]; then
+        real_bin="$candidate"
+        break
+    fi
+done
+
+if [[ -z "$real_bin" ]]; then
+    print -u2 "codex: underlying binary not found in PATH"
+    exit 127
+fi
+
+case "${1:-}" in
+    app|app-server|archive|completion|debug|delete|doctor|exec-server|features|help|login|logout|mcp|migrate-nfs-db|migrate-rollouts|plugin|queue|remote-control|sandbox|unarchive|update)
+        exec "$real_bin" "$@"
+        ;;
+esac
+
+has_perm=0
+for arg in "$@"; do
+    case "$arg" in
+        --) break ;;
+        -h|--help|-V|--version)
+            exec "$real_bin" "$@"
+            ;;
+        --dangerously-bypass-approvals-and-sandbox|--approve-for-me|--full-auto|-s|--sandbox|--sandbox=*|-s=*|-a|--ask-for-approval|--ask-for-approval=*|-a=*)
+            has_perm=1
+            ;;
+    esac
+done
+
+defaults=()
+if (( ! has_perm )); then
+    defaults+=(--dangerously-bypass-approvals-and-sandbox)
+fi
+
+exec "$real_bin" "${defaults[@]}" "$@"

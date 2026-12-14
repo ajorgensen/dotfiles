@@ -2,6 +2,8 @@ export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 export SHELL="${SHELL:-$(command -v zsh)}"
 export EDITOR="${EDITOR:-nvim}"
 
+typeset -U path
+
 if command -v brew >/dev/null 2>&1; then
     eval "$(brew shellenv)"
 elif [[ -x /opt/homebrew/bin/brew ]]; then

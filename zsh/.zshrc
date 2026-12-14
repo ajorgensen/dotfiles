@@ -17,6 +17,9 @@ eval "$(direnv hook zsh)"
 # Machine-specific overrides
 [[ -f "$HOME/.local.zshrc" ]] && source "$HOME/.local.zshrc"
 
+# Keep personal script wrappers ahead of Homebrew, version managers, and local overrides.
+addToPathFront "$HOME/scripts"
+
 if command -v zoxide >/dev/null 2>&1; then
     eval "$(zoxide init zsh)"
 fi
