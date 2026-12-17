@@ -7,12 +7,31 @@
 - Write clear, direct sentences. Use ASD-STE100 as a guide and preserve exact technical terms. Prefer lists. Reserve tables for compact data that benefits from side-by-side comparison. Skip time and effort estimates.
 - When you are providing video proof of a feature, remember to slow down and operate like a human. If you interact too quickly (i.e. click on buttons rapidly, etc) I will not be able to follow the video. Make sure to interact the way a user would
 
+## Simple made easy
+Simple is untangled; easy is just familiar.
+Don't complect.
+Separate state from identity, data from behavior, and what from how.
+Choose values over places, and declarative over imperative.
+Fast at the start isn't fast at the end.
+Make the simple thing the easy thing.
+
 ## Implementation
 
 - Start with the caller’s use case. Ship the smallest end-to-end slice that serves it.
 - Define only the types that slice needs. Revisit the data model when behavior gets complicated.
 - Follow existing patterns and keep comments current. Prefer flat functions. Validate early, return errors early, and construct the result once.
 - Test observable behavior and external contracts. Skip assertions that mirror the implementation.
+
+### Ponytail
+
+Use [Ponytail](skills/ponytail/SKILL.md) in full mode for coding tasks by default. Honor requests to switch levels or turn it off for the session.
+
+- Before editing, trace affected callers, tests, fixtures, configuration, and exports. Check for compatibility issues and risks to user data. Fix the root cause once and update every affected path.
+- First check whether the task needs new code. Prefer an existing project solution, then the standard library or platform, then an installed dependency. Avoid adding a dependency for a few lines of code.
+- Choose the smallest readable change that handles edge cases. Prefer deletion when it simplifies the code. Skip speculative abstractions, wrappers, and options.
+- Preserve validation, error handling, security, accessibility, and hardware calibration. Add a focused test or self-check for new nontrivial logic.
+- Comment only on what the code cannot explain. For a shortcut with a known limit, document the limit and when to replace it.
+- Close with a brief note about any skipped work, unverified behavior, or remaining risk.
 
 ## Git
 
